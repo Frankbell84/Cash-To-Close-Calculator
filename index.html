@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cash to Close Calculator</title>
+    <!--
+      Cash to Close Calculator
+      This application estimates the total cash a buyer needs to bring to the
+      closing table for a home purchase. It accounts for the down payment,
+      loan‑specific upfront fees, closing costs, prepaids/escrows, emergency
+      savings, and subtracts any credits such as earnest money deposits
+      or seller concessions. Customize the inputs to reflect your unique
+      scenario.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Load Font Awesome icons -->
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>🏠 Cash to Close Calculator</h1>
+      <p>
+        Estimate the cash you need to purchase a home, including down payment,
+        closing costs, prepaids, and an emergency fund.
+      </p>
+    </header>
+    <main>
+      <!-- Home & Loan Details Section -->
+      <section id="home-section">
+        <h2>Home &amp; Loan Details</h2>
+        <div class="card">
+          <div class="input-row">
+            <label for="purchase-price">Purchase Price ($)</label>
+            <input
+              type="number"
+              id="purchase-price"
+              min="0"
+              step="1000"
+              placeholder="e.g., 350000"
+            />
+          </div>
+          <div class="input-row">
+            <label for="loan-type">Loan Type</label>
+            <select id="loan-type">
+              <option value="conventional">Conventional</option>
+              <option value="fha">FHA</option>
+              <option value="va">VA</option>
+              <option value="usda">USDA</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <label for="down-payment-percent">Down Payment (%)</label>
+            <input
+              type="number"
+              id="down-payment-percent"
+              min="0"
+              max="100"
+              step="0.1"
+              value="20"
+            />
+          </div>
+          <div class="input-row">
+            <label for="upfront-fee-percent">Upfront Funding Fee (%)</label>
+            <input
+              type="number"
+              id="upfront-fee-percent"
+              min="0"
+              max="10"
+              step="0.01"
+              value="0"
+            />
+          </div>
+          <div class="input-row checkbox-row">
+            <label>
+              <input type="checkbox" id="finance-upfront-fee" checked /> Finance
+              Upfront Fee
+            </label>
+          </div>
+          <div class="calculated">
+            <p>
+              Down Payment: <strong id="down-payment-amount">$0.00</strong>
+            </p>
+            <p>
+              Upfront Fee Amount (Cash):
+              <strong id="upfront-fee-amount">$0.00</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Closing Costs & Prepaids Section -->
+      <section id="closing-section">
+        <h2>Closing Costs &amp; Prepaids</h2>
+        <div class="card">
+          <h3>Closing Costs</h3>
+          <div class="input-row">
+            <label for="closing-cost-percent">Closing Costs (% of price)</label>
+            <input
+              type="number"
+              id="closing-cost-percent"
+              min="0"
+              max="10"
+              step="0.1"
+              value="3"
+            />
+          </div>
+          <div class="input-row">
+            <label for="inspection-cost">Inspection ($)</label>
+            <input
+              type="number"
+              id="inspection-cost"
+              min="0"
+              step="10"
+              value="400"
+            />
+          </div>
+          <div class="input-row">
+            <label for="appraisal-cost">Appraisal ($)</label>
+            <input
+              type="number"
+              id="appraisal-cost"
+              min="0"
+              step="10"
+              value="500"
+            />
+          </div>
+          <div class="input-row">
+            <label for="other-closing-costs">Other Costs ($)</label>
+            <input
+              type="number"
+              id="other-closing-costs"
+              min="0"
+              step="10"
+              value="0"
+            />
+          </div>
+          <div class="calculated">
+            <p>
+              Total Closing Costs:
+              <strong id="total-closing-costs">$0.00</strong>
+            </p>
+          </div>
+          <h3>Prepaids &amp; Escrows</h3>
+          <div class="input-row">
+            <label for="annual-insurance">Annual Home Insurance ($)</label>
+            <input
+              type="number"
+              id="annual-insurance"
+              min="0"
+              step="10"
+              value="1200"
+            />
+          </div>
+          <div class="input-row">
+            <label for="insurance-prepaid-months"
+              >Months of Insurance Prepaid</label
+            >
+            <input
+              type="number"
+              id="insurance-prepaid-months"
+              min="0"
+              max="12"
+              step="1"
+              value="12"
+            />
+          </div>
+          <div class="input-row">
+            <label for="annual-property-tax">Annual Property Tax ($)</label>
+            <input
+              type="number"
+              id="annual-property-tax"
+              min="0"
+              step="10"
+              value="3000"
+            />
+          </div>
+          <div class="input-row">
+            <label for="escrow-months"
+              >Months of Escrow Deposit (cushion)</label
+            >
+            <input
+              type="number"
+              id="escrow-months"
+              min="0"
+              max="6"
+              step="1"
+              value="2"
+            />
+          </div>
+          <div class="input-row">
+            <label for="interest-rate">Loan Interest Rate (%)</label>
+            <input
+              type="number"
+              id="interest-rate"
+              min="0"
+              max="20"
+              step="0.01"
+              value="6.5"
+            />
+          </div>
+          <div class="input-row">
+            <label for="prepaid-interest-days">Days of Prepaid Interest</label>
+            <input
+              type="number"
+              id="prepaid-interest-days"
+              min="0"
+              max="31"
+              step="1"
+              value="15"
+            />
+          </div>
+          <div class="calculated">
+            <p>
+              Prepaid Insurance:
+              <strong id="prepaid-insurance">$0.00</strong>
+            </p>
+            <p>
+              Escrow Deposit:
+              <strong id="escrow-deposit">$0.00</strong>
+            </p>
+            <p>
+              Prepaid Interest:
+              <strong id="prepaid-interest">$0.00</strong>
+            </p>
+            <p>
+              Total Prepaids &amp; Escrows:
+              <strong id="total-prepaids">$0.00</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Credits Section -->
+      <section id="credits-section">
+        <h2>Credits</h2>
+        <div class="card">
+          <div class="input-row">
+            <label for="earnest-money">Earnest Money Deposit ($)</label>
+            <input
+              type="number"
+              id="earnest-money"
+              min="0"
+              step="10"
+              value="0"
+            />
+          </div>
+          <div class="input-row">
+            <label for="seller-credits">Seller Credits ($)</label>
+            <input
+              type="number"
+              id="seller-credits"
+              min="0"
+              step="10"
+              value="0"
+            />
+          </div>
+          <div class="input-row">
+            <label for="other-credits">Other Credits ($)</label>
+            <input
+              type="number"
+              id="other-credits"
+              min="0"
+              step="10"
+              value="0"
+            />
+          </div>
+          <div class="calculated">
+            <p>
+              Total Credits: <strong id="total-credits">$0.00</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Emergency Fund Section -->
+      <section id="emergency-section">
+        <h2>Emergency Fund</h2>
+        <div class="card">
+          <div class="input-row">
+            <label for="monthly-expenses">Monthly Living Expenses ($)</label>
+            <input
+              type="number"
+              id="monthly-expenses"
+              min="0"
+              step="10"
+              value="3000"
+            />
+          </div>
+          <div class="input-row">
+            <label for="emergency-months">Months of Emergency Fund</label>
+            <input
+              type="number"
+              id="emergency-months"
+              min="0"
+              max="12"
+              step="1"
+              value="3"
+            />
+          </div>
+          <div class="calculated">
+            <p>
+              Emergency Fund Needed:
+              <strong id="emergency-fund">$0.00</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Savings Section -->
+      <section id="savings-section">
+        <h2>Your Savings</h2>
+        <div class="card">
+          <div class="input-row">
+            <label for="current-savings">Current Savings ($)</label>
+            <input
+              type="number"
+              id="current-savings"
+              min="0"
+              step="10"
+              value="0"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- Summary Section -->
+      <section id="summary-section">
+        <h2>Summary</h2>
+        <div class="card">
+          <div class="calculated summary">
+            <p>
+              Down Payment:
+              <strong id="summary-down">$0.00</strong>
+            </p>
+            <p>
+              Upfront Fee (Cash):
+              <strong id="summary-upfront">$0.00</strong>
+            </p>
+            <p>
+              Closing Costs:
+              <strong id="summary-closing">$0.00</strong>
+            </p>
+            <p>
+              Prepaids &amp; Escrows:
+              <strong id="summary-prepaids">$0.00</strong>
+            </p>
+            <p>
+              Emergency Fund:
+              <strong id="summary-emergency">$0.00</strong>
+            </p>
+            <p>
+              Subtotal (Before Credits):
+              <strong id="summary-subtotal">$0.00</strong>
+            </p>
+            <p>
+              Total Credits:
+              <strong id="summary-total-credits">$0.00</strong>
+            </p>
+            <p>
+              Net Cash to Close:
+              <strong id="summary-cash-close">$0.00</strong>
+            </p>
+            <p>
+              Current Savings:
+              <strong id="summary-savings">$0.00</strong>
+            </p>
+            <p>
+              Shortfall / Surplus:
+              <strong id="summary-shortfall">$0.00</strong>
+            </p>
+          </div>
+          <button id="calculate-btn" class="primary-btn">
+            Calculate Cash to Close
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Cash to Close Calculator – Empowering your financial journey towards
+        homeownership.
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

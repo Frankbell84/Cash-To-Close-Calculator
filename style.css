@@ -1,0 +1,171 @@
+/*
+  Stylesheet for the Cash to Close Calculator
+  This file defines the look and feel of the application, including
+  colours, layout, typography and responsive behaviour.
+*/
+
+:root {
+  --primary: #3567bd;
+  --secondary: #4caf50;
+  --danger: #e74c3c;
+  --background: #f7f9fc;
+  --card-bg: #ffffff;
+  --border-color: #e1e4e8;
+  --text-color: #333333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+main {
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.input-row label {
+  flex: 1 1 250px;
+  font-weight: bold;
+}
+
+.input-row input,
+.input-row select {
+  flex: 1 1 200px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.checkbox-row label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.calculated {
+  background: #f0f4ff;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.calculated p {
+  margin: 0.4rem 0;
+}
+
+.summary p {
+  margin: 0.4rem 0;
+}
+
+button.primary-btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 1rem;
+  transition: background 0.2s ease;
+}
+
+button.primary-btn:hover {
+  background: #2f59a5;
+}
+
+footer {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .input-row,
+  .checkbox-row {
+    flex-direction: column;
+  }
+  .input-row label,
+  .input-row input,
+  .input-row select {
+    flex: 1 1 100%;
+  }
+  button.primary-btn {
+    width: 100%;
+  }
+}
